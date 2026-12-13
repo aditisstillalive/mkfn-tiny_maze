@@ -1,12 +1,11 @@
 import glob
 import sys
 from collections import Counter, defaultdict, deque
-f, = glob.glob('/input/*')
-sys.stdout = open(f.replace('in', 'out'), 'w')
-for s in open(f).read().split(' ')[1:]:
+for file in glob.glob('/input/*'):
+    sys.stdout = open(file.replace('in', 'out'), 'w')
+    for s in open(file).read().split(' ')[1:]:
         w = int(s.split()[0]) + 1
-        s += ' ' * w
-        dist = [-(c in '.E') for c in s]
+        dist = [-(c in '.E') for c in s + '\n' * w]
         queue = deque([s.find('S')])
         while queue:
             node = queue.popleft()
