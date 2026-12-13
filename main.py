@@ -3,14 +3,14 @@ import sys
 from collections import Counter, defaultdict, deque
 for file in glob.glob('/input/*'):
     sys.stdout = open(file.replace('in', 'out'), 'w')
-    for s in open(file).read().split(' ')[1:]:
-        w = int(s.split()[0]) + 1
-        dist = [-(c in '.E') for c in s + '\n' * w]
-        queue = deque([s.find('S')])
+    for line in open(file).read().split(' ')[1:]:
+        n = int(line.split()[0]) + 1
+        dist = [-(value in '.E') for value in line + '\n' * n]
+        queue = deque([line.find("S")])
         while queue:
             node = queue.popleft()
-            for nxt in node + 1, node - 1, node - w, node + w:
+            for nxt in node + 1, node - 1, node - n, node + n:
                 if dist[nxt] == -1:
                     dist[nxt] = dist[node] + 1
                     queue.append(nxt)
-        print(dist[s.find('E')])
+        print(dist[line.find("E")])
