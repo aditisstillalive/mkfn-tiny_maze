@@ -1,11 +1,17 @@
-import os
-f,=os.listdir('/input')
-t,*I=open('/input/'+f).read().split()
-o=''
-while I:
- r,c,*I=I;r=int(r);w=int(c)+1
- s='#'*w+'#'.join(I[:r])+'#'*w;I=I[r:]
- e=s.find('E');a={s.find('S')};v=set();d=0
- while a and e not in a:v|=a;a={q for p in a for q in(p-1,p+1,p-w,p+w)if'#'<s[q]}-v;d+=1
- o+=f'{a and d or-1}\n'
-open('/output/'+f[:-2]+'out','w').write(o)
+import glob
+import sys
+from collections import Counter, defaultdict, deque
+f, = glob.glob('/input/*')
+sys.stdout = open(f.replace('in', 'out'), 'w')
+for s in open(f).read().split(' ')[1:]:
+        w = int(s.split()[0]) + 1
+        s += ' ' * w
+        dist = [-(c in '.E') for c in s]
+        queue = deque([s.find('S')])
+        while queue:
+            node = queue.popleft()
+            for nxt in node + 1, node - 1, node - w, node + w:
+                if dist[nxt] == -1:
+                    dist[nxt] = dist[node] + 1
+                    queue.append(nxt)
+        print(dist[s.find('E')])
